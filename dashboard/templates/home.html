@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+
+{% block title %}Violence Detection Pipeline{% endblock %}
+
+{% block content %}
+<div class="space-y-20">
+  <section class="grid gap-12 lg:grid-cols-2 lg:items-center">
+    <div class="space-y-6">
+      <span class="inline-flex items-center gap-2 rounded-full bg-brand-50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-brand-600 ring-1 ring-brand-200">
+        Computer Vision Safety
+      </span>
+      <h1 class="text-4xl font-semibold leading-tight text-slate-900 sm:text-5xl">
+        Real-time violence detection built for proactive monitoring.
+      </h1>
+      <p class="text-lg text-slate-600">
+        Train, deploy, and review a YOLO-powered pipeline in minutes. Capture high-risk incidents, store evidence in resilient storage, and collaborate through a polished dashboard.
+      </p>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <a class="inline-flex items-center justify-center rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white shadow-brand transition hover:bg-brand-500" href="{{ url_for('dashboard_view') }}">
+          Launch Dashboard
+        </a>
+        <a class="inline-flex items-center justify-center rounded-full border border-brand-200 px-6 py-3 text-sm font-semibold uppercase tracking-wide text-brand-600 hover:bg-brand-50" href="#architecture">
+          Explore Architecture
+        </a>
+      </div>
+    </div>
+    <div class="relative overflow-hidden rounded-3xl border border-slate-200 bg-white/70 shadow-brand/30 backdrop-blur">
+      <div class="absolute inset-0 bg-gradient-to-br from-brand-500/10 via-transparent to-slate-900/10"></div>
+      <div class="relative grid gap-4 p-6">
+        <div class="grid grid-cols-2 gap-4 text-sm">
+          <div class="rounded-2xl border border-slate-200/70 bg-white/90 p-4 shadow-sm">
+            <p class="text-xs uppercase tracking-wide text-slate-500">Total Clips</p>
+            <p class="mt-1 text-3xl font-semibold text-slate-900">{{ stats.total_clips }}</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200/70 bg-white/90 p-4 shadow-sm">
+            <p class="text-xs uppercase tracking-wide text-slate-500">Peak Confidence</p>
+            <p class="mt-1 text-3xl font-semibold text-slate-900">
+              {% if stats.highest_confidence is not none %}
+                {{ "%.0f"|format(stats.highest_confidence * 100) }}%
+              {% else %}
+                —
+              {% endif %}
+            </p>
+          </div>
+          <div class="rounded-2xl border border-slate-200/70 bg-white/90 p-4 shadow-sm">
+            <p class="text-xs uppercase tracking-wide text-slate-500">Latest Incident</p>
+            <p class="mt-1 text-sm font-semibold text-slate-900">
+              {% if stats.latest_event %}
+                {{ stats.latest_event.friendly }}
+              {% else %}
+                No incidents
+              {% endif %}
+            </p>
+          </div>
+          <div class="rounded-2xl border border-slate-200/70 bg-white/90 p-4 shadow-sm">
+            <p class="text-xs uppercase tracking-wide text-slate-500">Total Duration</p>
+            <p class="mt-1 text-sm font-semibold text-slate-900">{{ "%.1f"|format(stats.total_duration) }} seconds</p>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-brand-200/70 bg-brand-50/80 p-5 shadow-inner">
+          <p class="text-xs uppercase tracking-wide text-brand-600">Instant Alignment</p>
+          <p class="mt-2 text-sm text-brand-700">
+            Integrate Cloudinary for evidence storage and Firebase for metadata replication without touching the detection code.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="space-y-10">
+    <header>
+      <h2 class="text-2xl font-semibold text-slate-900">Why teams choose the Violence Detection Pipeline</h2>
+      <p class="mt-2 text-slate-600">Modular components let you prepare data, train models, monitor feeds, and review incidents with confidence.</p>
+    </header>
+    <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <article class="rounded-3xl border border-slate-200/70 bg-white/80 p-6 shadow-sm backdrop-blur">
+        <h3 class="text-lg font-semibold text-slate-900">Curated dataset tooling</h3>
+        <p class="mt-3 text-sm text-slate-600">Extract balanced frame datasets from the Real Life Violence Dataset with configurable stride, splits, and resolution controls.</p>
+      </article>
+      <article class="rounded-3xl border border-slate-200/70 bg-white/80 p-6 shadow-sm backdrop-blur">
+        <h3 class="text-lg font-semibold text-slate-900">Transfer learning ready</h3>
+        <p class="mt-3 text-sm text-slate-600">Fine-tune YOLOv8 classification checkpoints and capture run artefacts automatically for reproducible experiments.</p>
+      </article>
+      <article class="rounded-3xl border border-slate-200/70 bg-white/80 p-6 shadow-sm backdrop-blur">
+        <h3 class="text-lg font-semibold text-slate-900">Buffered incident capture</h3>
+        <p class="mt-3 text-sm text-slate-600">Maintain rolling buffers, configurable triggers, and clip extensions so you never miss contextual footage.</p>
+      </article>
+      <article class="rounded-3xl border border-slate-200/70 bg-white/80 p-6 shadow-sm backdrop-blur">
+        <h3 class="text-lg font-semibold text-slate-900">Evidence resilience</h3>
+        <p class="mt-3 text-sm text-slate-600">Store both file-path references and MP4 blobs, enabling hybrid workflows across local disks and managed storage.</p>
+      </article>
+      <article class="rounded-3xl border border-slate-200/70 bg-white/80 p-6 shadow-sm backdrop-blur">
+        <h3 class="text-lg font-semibold text-slate-900">Operational dashboard</h3>
+        <p class="mt-3 text-sm text-slate-600">Audit incidents through a Tailwind-styled Flask dashboard with inline playback, downloads, and summarised metrics.</p>
+      </article>
+      <article class="rounded-3xl border border-slate-200/70 bg-white/80 p-6 shadow-sm backdrop-blur">
+        <h3 class="text-lg font-semibold text-slate-900">Cloud-native extensions</h3>
+        <p class="mt-3 text-sm text-slate-600">Plug in Cloudinary and Firebase to scale storage, reporting, and notifications without rewriting the pipeline.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="architecture" class="space-y-8">
+    <header>
+      <h2 class="text-2xl font-semibold text-slate-900">Architecture at a glance</h2>
+      <p class="mt-2 text-slate-600">Each stage is decoupled yet orchestrated for an end-to-end monitoring loop.</p>
+    </header>
+    <div class="timeline relative border-l border-slate-200 pl-10">
+      <div class="relative mb-10">
+        <span class="absolute -left-[38px] flex h-8 w-8 items-center justify-center rounded-full border border-brand-200 bg-white text-sm font-semibold text-brand-600 shadow-sm">1</span>
+        <h3 class="text-lg font-semibold text-slate-900">Frame extraction</h3>
+        <p class="mt-2 text-sm text-slate-600">Run <code class="rounded bg-slate-900/5 px-2 py-0.5 text-xs text-slate-700">scripts/prepare_dataset.py</code> to mine frames, balance splits, and prepare Ultralytics-friendly datasets.</p>
+      </div>
+      <div class="relative mb-10">
+        <span class="absolute -left-[38px] flex h-8 w-8 items-center justify-center rounded-full border border-brand-200 bg-white text-sm font-semibold text-brand-600 shadow-sm">2</span>
+        <h3 class="text-lg font-semibold text-slate-900">Model training</h3>
+        <p class="mt-2 text-sm text-slate-600">Fine-tune YOLOv8 classification models with <code class="rounded bg-slate-900/5 px-2 py-0.5 text-xs text-slate-700">scripts/train_classifier.py</code> and archive best weights for deployment.</p>
+      </div>
+      <div class="relative mb-10">
+        <span class="absolute -left-[38px] flex h-8 w-8 items-center justify-center rounded-full border border-brand-200 bg-white text-sm font-semibold text-brand-600 shadow-sm">3</span>
+        <h3 class="text-lg font-semibold text-slate-900">Live inference</h3>
+        <p class="mt-2 text-sm text-slate-600">Stream from webcams or RTSP feeds with <code class="rounded bg-slate-900/5 px-2 py-0.5 text-xs text-slate-700">scripts/live_detect.py</code>, trigger incidents, and persist clips to SQLite.</p>
+      </div>
+      <div class="relative">
+        <span class="absolute -left-[38px] flex h-8 w-8 items-center justify-center rounded-full border border-brand-200 bg-white text-sm font-semibold text-brand-600 shadow-sm">4</span>
+        <h3 class="text-lg font-semibold text-slate-900">Review & escalation</h3>
+        <p class="mt-2 text-sm text-slate-600">Browse <code class="rounded bg-slate-900/5 px-2 py-0.5 text-xs text-slate-700">dashboard/app.py</code> to audit clips, export evidence, and trigger downstream automations.</p>
+      </div>
+    </div>
+  </section>
+
+  {% if featured_clips %}
+    <section class="space-y-8">
+      <header class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h2 class="text-2xl font-semibold text-slate-900">Latest incidents</h2>
+          <p class="text-slate-600">Preview a curated slice of the most recent violent events captured by the pipeline.</p>
+        </div>
+        <a class="inline-flex items-center justify-center rounded-full border border-brand-200 px-5 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-brand-600 hover:bg-brand-50" href="{{ url_for('dashboard_view') }}">
+          View all
+        </a>
+      </header>
+      <div class="grid gap-6 md:grid-cols-2">
+        {% for clip in featured_clips %}
+          <article class="clip-card flex h-full flex-col rounded-3xl bg-white/80 p-6 shadow-brand/30 ring-1 ring-slate-100 backdrop-blur">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-sm font-semibold text-slate-900">Event #{{ clip.id }}</p>
+                <p class="text-xs text-slate-500">{{ clip.event_time_display }}</p>
+              </div>
+              <span class="inline-flex items-center rounded-full bg-rose-100 px-3 py-1 text-xs font-semibold text-rose-600">
+                {% if clip.confidence is not none %}
+                  {{ "%.0f"|format(clip.confidence * 100) }}% confidence
+                {% else %}
+                  Confidence N/A
+                {% endif %}
+              </span>
+            </div>
+            <div class="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-slate-950/90">
+              <video class="aspect-video w-full object-cover" controls preload="metadata">
+                <source src="{{ clip.video_url }}" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <dl class="mt-4 grid grid-cols-2 gap-3 text-xs text-slate-600">
+              <div>
+                <dt class="uppercase tracking-wide text-slate-400">Duration</dt>
+                <dd class="mt-1 text-slate-800">{{ clip.duration_display }}</dd>
+              </div>
+              <div>
+                <dt class="uppercase tracking-wide text-slate-400">Frame rate</dt>
+                <dd class="mt-1 text-slate-800">
+                  {% if clip.frame_rate is not none %}
+                    {{ "%.2f"|format(clip.frame_rate) }} fps
+                  {% else %}
+                    N/A
+                  {% endif %}
+                </dd>
+              </div>
+            </dl>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <section class="space-y-6">
+    <header>
+      <h2 class="text-2xl font-semibold text-slate-900">Cloud integrations</h2>
+      <p class="mt-2 text-slate-600">Bring your own credentials to unlock resilient storage and real-time analytics layers.</p>
+    </header>
+    <div class="grid gap-6 md:grid-cols-2">
+      <article class="rounded-3xl border border-brand-200/70 bg-brand-50/70 p-6 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-semibold text-brand-700">Cloudinary</h3>
+          <span class="rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide {{ 'bg-emerald-100 text-emerald-700' if integrations.cloudinary.configured else 'bg-amber-100 text-amber-700' }}">
+            {{ 'Connected' if integrations.cloudinary.configured else 'Pending' }}
+          </span>
+        </div>
+        <p class="mt-3 text-sm text-brand-700/80">
+          Use Cloudinary for scalable clip storage and CDN delivery. Configure <code class="rounded bg-brand-100 px-2 py-0.5 text-xs text-brand-700">CLOUDINARY_CLOUD_NAME</code>, <code class="rounded bg-brand-100 px-2 py-0.5 text-xs text-brand-700">CLOUDINARY_API_KEY</code>, and <code class="rounded bg-brand-100 px-2 py-0.5 text-xs text-brand-700">CLOUDINARY_API_SECRET</code> to enable uploads.
+        </p>
+        {% if integrations.cloudinary.cloud_name %}
+          <p class="mt-4 text-xs uppercase tracking-wide text-brand-600">Active cloud: {{ integrations.cloudinary.cloud_name }}</p>
+        {% endif %}
+      </article>
+      <article class="rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-semibold text-slate-900">Firebase</h3>
+          <span class="rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide {{ 'bg-emerald-100 text-emerald-700' if integrations.firebase.configured else 'bg-amber-100 text-amber-700' }}">
+            {{ 'Connected' if integrations.firebase.configured else 'Pending' }}
+          </span>
+        </div>
+        <p class="mt-3 text-sm text-slate-600">
+          Mirror clip metadata or analytics into Firestore. Provide a service account via <code class="rounded bg-slate-900/5 px-2 py-0.5 text-xs text-slate-700">FIREBASE_CREDENTIALS</code> (path) or <code class="rounded bg-slate-900/5 px-2 py-0.5 text-xs text-slate-700">FIREBASE_CREDENTIALS_JSON</code>.
+        </p>
+        {% if integrations.firebase.project_id %}
+          <p class="mt-4 text-xs uppercase tracking-wide text-slate-500">Project ID: {{ integrations.firebase.project_id }}</p>
+        {% endif %}
+        <p class="mt-4 text-xs text-slate-500">
+          Contact submissions below sync directly to Firestore when credentials are supplied.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" class="rounded-3xl border border-slate-200 bg-white/80 p-8 shadow-brand/30 backdrop-blur">
+    <div class="grid gap-8 lg:grid-cols-2">
+      <div>
+        <h2 class="text-2xl font-semibold text-slate-900">Let's collaborate</h2>
+        <p class="mt-3 text-sm text-slate-600">
+          Share deployment requirements, integration plans, or research partnerships. When Firebase is configured, submissions land in the <code class="rounded bg-slate-900/5 px-2 py-0.5 text-xs text-slate-700">vdp_contacts</code> collection for triage.
+        </p>
+        <p class="mt-4 text-xs uppercase tracking-wide text-slate-400">
+          Cloudinary uploads can be triggered from the live detection pipeline for resilient storage.
+        </p>
+      </div>
+      <form id="contact-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wide text-slate-500" for="contact-name">Name</label>
+          <input class="mt-1 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm focus:border-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-200" id="contact-name" name="name" type="text" placeholder="Ada Lovelace" required />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wide text-slate-500" for="contact-email">Email</label>
+          <input class="mt-1 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm focus:border-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-200" id="contact-email" name="email" type="email" placeholder="ada@example.com" required />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wide text-slate-500" for="contact-message">Message</label>
+          <textarea class="mt-1 h-28 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm focus:border-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-200" id="contact-message" name="message" placeholder="Tell us about your deployment goals..." required></textarea>
+        </div>
+        <button class="inline-flex w-full items-center justify-center rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold uppercase tracking-[0.25em] text-white shadow-brand transition hover:bg-brand-500" type="submit">
+          Submit enquiry
+        </button>
+        <p id="contact-feedback" class="text-xs font-medium text-slate-500"></p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("contact-form");
+    const feedback = document.getElementById("contact-feedback");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      feedback.textContent = "Submitting...";
+      feedback.classList.remove("text-emerald-600", "text-rose-600");
+
+      const payload = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        message: form.message.value.trim(),
+      };
+
+      try {
+        const response = await fetch("{{ url_for('submit_contact') }}", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const result = await response.json();
+        if (!response.ok || !result.ok) {
+          throw new Error(result.message || "Unable to submit message.");
+        }
+
+        feedback.textContent = "Message received! We will respond shortly.";
+        feedback.classList.add("text-emerald-600");
+        form.reset();
+      } catch (error) {
+        feedback.textContent = error.message;
+        feedback.classList.add("text-rose-600");
+      }
+    });
+  });
+</script>
+{% endblock %}

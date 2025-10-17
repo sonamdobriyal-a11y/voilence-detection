@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Violence Detection Dashboard{% endblock %}</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Inter"', "ui-sans-serif", "system-ui", "sans-serif"],
+            },
+            colors: {
+              brand: {
+                50: "#e9f0ff",
+                100: "#c8d6ff",
+                200: "#a4bbff",
+                300: "#7fa0ff",
+                400: "#5e86fb",
+                500: "#3a5ef1",
+                600: "#2c49d3",
+                700: "#2237a6",
+                800: "#1a287a",
+                900: "#111a4d",
+              },
+            },
+            boxShadow: {
+              brand: "0 24px 48px -24px rgba(58, 94, 241, 0.45)",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    {% block head %}{% endblock %}
+  </head>
+  <body class="min-h-screen bg-slate-950/5 text-slate-900 antialiased">
+    <nav class="backdrop-blur bg-slate-900/80 text-white">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <a class="text-lg font-semibold tracking-tight" href="{{ url_for('home') }}">Violence Detection Dashboard</a>
+        <div class="hidden items-center gap-6 text-sm font-medium tracking-wide md:flex">
+          <a class="hover:text-white/80" href="{{ url_for('home') }}">Home</a>
+          <a class="hover:text-white/80" href="{{ url_for('dashboard_view') }}">Dashboard</a>
+          <a class="rounded-full bg-white/10 px-4 py-2 text-xs uppercase tracking-[0.2em] shadow-inner ring-1 ring-white/20 transition hover:bg-white/20" href="#contact">
+            Contact
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="mx-auto max-w-6xl px-6 py-10">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

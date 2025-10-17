@@ -1,0 +1,52 @@
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+.env
+.env.*
+.pytest_cache/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Notebook, IDE, and editor settings
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.code-workspace
+
+# Logs and temporary artifacts
+*.log
+*.tmp
+*.temp
+*.sqlite
+*.db
+temp_live.txt
+
+# Model weights and checkpoints
+*.pt
+*.onnx
+*.engine
+
+# Project data outputs
+data/
+output/
+runs/
+Real Life Violence Dataset/
+violence_events.db
+voilence_events.db
+
+# Media captured during inference
+*.mp4
+*.avi
+*.mov
+
+# Operating system files
+.DS_Store
+Thumbs.db
